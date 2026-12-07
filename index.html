@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArsipLBY — PR IPNU IPPNU Ranting Lirboyo (2026–2028)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+          colors: {
+            nu: {
+              950: '#022c22',
+              900: '#064e3b',
+              800: '#065f46',
+              700: '#047857',
+              600: '#059669',
+              500: '#10b981',
+              100: '#d1fae5',
+              50: '#ecfdf5',
+            },
+            gold: {
+              500: '#eab308',
+              600: '#ca8a04',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .pattern-bg {
+      background-color: #022c22;
+      background-image: radial-gradient(rgba(16, 185, 129, 0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .edit-only { display: none !important; }
+    body.edit-mode .edit-only { display: inline-flex !important; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-nu-950/95 backdrop-blur border-b border-nu-800 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#ArsipLBY" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center font-extrabold text-white shadow-md border border-emerald-400/30">
+          LBY
+        </div>
+        <div>
+          <div class="font-bold text-sm sm:text-base leading-tight tracking-tight flex items-center gap-2">
+            PR IPNU IPPNU Lirboyo
+            <span class="hidden sm:inline-block text-[11px] px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 font-semibold">#ArsipLBY</span>
+          </div>
+          <div class="text-[11px] text-emerald-300">Masa Khidmat 2026 – 2028</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-emerald-100">
+        <a href="#pengurus" class="hover:text-amber-300 transition">Kepengurusan</a>
+        <a href="#proker" class="hover:text-amber-300 transition">Program Kerja</a>
+        <a href="#kalender" class="hover:text-amber-300 transition">Kalenderisasi</a>
+        <a href="#galeri" class="hover:text-amber-300 transition">Dokumentasi</a>
+        <a href="#surat" class="hover:text-amber-300 transition">Arsip Surat</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="toggleModeBtn" onclick="handleModeButton()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-nu-800 hover:bg-nu-700 text-emerald-100 border border-emerald-500/25 transition flex items-center gap-1.5 shadow-sm">
+          <span id="modeDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+          <span id="modeText">Mode Lihat</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="ArsipLBY" class="pattern-bg text-white py-12 sm:py-16 border-b border-nu-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-nu-900 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+            <span>Portal Digital Pelajar NU Ranting Lirboyo</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+            PR IPNU IPPNU <span class="text-amber-400">Ranting Lirboyo</span>
+          </h1>
+          <p class="text-emerald-100/90 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Pusat data terpadu kepengurusan Masa Khidmat <strong>2026–2028</strong>. Memuat susunan kepengurusan, program kerja departemen, kalenderisasi kegiatan, dokumentasi, dan arsip surat <strong>ArsipLBY</strong>.
+          </p>
+
+          <!-- Panel Backup & Restore (Khusus Mode Kelola) -->
+          <div class="edit-only bg-nu-900/90 border border-emerald-500/30 rounded-2xl p-3.5 max-w-2xl flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-emerald-200/90 font-medium">Kelola Cadangan Data (JSON):</span>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="exportData()" class="px-2.5 py-1 rounded-lg bg-nu-800 hover:bg-nu-700 text-emerald-100 border border-emerald-500/20 transition">
+                ⬇ Backup JSON
+              </button>
+              <label class="px-2.5 py-1 rounded-lg bg-nu-800 hover:bg-nu-700 text-emerald-100 border border-emerald-500/20 transition cursor-pointer">
+                ⬆ Restore JSON
+                <input type="file" accept=".json" onchange="importData(event)" class="hidden" />
+              </label>
+              <button onclick="resetDefaultData()" class="px-2.5 py-1 rounded-lg bg-rose-950/70 hover:bg-rose-900 text-rose-200 border border-rose-500/30 transition">
+                Reset Data Awal
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statistik Ringkas -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
+          <div class="bg-nu-900/80 border border-emerald-500/25 rounded-2xl p-4">
+            <div class="text-xs text-emerald-300 font-medium">Pengurus Aktif</div>
+            <div id="statPengurus" class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-1">0</div>
+            <div class="text-[11px] text-emerald-400 mt-1">Struktur 2026–2028</div>
+          </div>
+          <div class="bg-nu-900/80 border border-emerald-500/25 rounded-2xl p-4">
+            <div class="text-xs text-emerald-300 font-medium">Program Kerja</div>
+            <div id="statProker" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">0</div>
+            <div class="text-[11px] text-emerald-400 mt-1">5 Departemen</div>
+          </div>
+          <div class="bg-nu-900/80 border border-emerald-500/25 rounded-2xl p-4">
+            <div class="text-xs text-emerald-300 font-medium">Agenda Kalender</div>
+            <div id="statAgenda" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">0</div>
+            <div class="text-[11px] text-emerald-400 mt-1">Kegiatan Terjadwal</div>
+          </div>
+          <div class="bg-nu-900/80 border border-emerald-500/25 rounded-2xl p-4">
+            <div class="text-xs text-emerald-300 font-medium">Arsip Surat</div>
+            <div id="statSurat" class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-1">0</div>
+            <div class="text-[11px] text-emerald-400 mt-1">Masuk, Keluar & SK</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+
+    <!-- 0. SUSUNAN KEPENGURUSAN -->
+    <section id="pengurus" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-nu-700">Struktur Organisasi 2026–2028</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">Susunan Kepengurusan</h2>
+        </div>
+        <button onclick="openPengurusModal()" class="edit-only items-center gap-2 px-4 py-2 rounded-xl bg-nu-700 hover:bg-nu-800 text-white text-sm font-semibold shadow-sm transition">
+          + Tambah Pengurus
+        </button>
+      </div>
+
+      <!-- Filter Organisasi / Bagian -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="setPengurusFilter('Semua')" class="pengurus-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-nu-800 text-white" data-org="Semua">Semua</button>
+        <button onclick="setPengurusFilter('IPNU')" class="pengurus-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100" data-org="IPNU">IPNU</button>
+        <button onclick="setPengurusFilter('IPPNU')" class="pengurus-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100" data-org="IPPNU">IPPNU</button>
+      </div>
+
+      <div id="pengurusGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 1. PROGRAM KERJA -->
+    <section id="proker" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-nu-700">Rencana Strategis 2026–2028</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">Program Kerja Departemen</h2>
+        </div>
+        <button onclick="openProkerModal()" class="edit-only items-center gap-2 px-4 py-2 rounded-xl bg-nu-700 hover:bg-nu-800 text-white text-sm font-semibold shadow-sm transition">
+          + Tambah Proker
+        </button>
+      </div>
+
+      <!-- Filter Departemen: Organisasi, Kaderisasi, Media, Dakwah, OSB -->
+      <div id="prokerFilters" class="flex flex-wrap gap-2">
+        <button onclick="setProkerFilter('Semua')" class="proker-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-nu-800 text-white" data-dept="Semua">Semua</button>
+        <button onclick="setProkerFilter('Organisasi')" class="proker-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100" data-dept="Organisasi">Organisasi</button>
+        <button onclick="setProkerFilter('Kaderisasi')" class="proker-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100" data-dept="Kaderisasi">Kaderisasi</button>
+        <button onclick="setProkerFilter('Media')" class="proker-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100" data-dept="Media">Media</button>
+        <button onclick="setProkerFilter('Dakwah')" class="proker-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100" data-dept="Dakwah">Dakwah</button>
+        <button onclick="setProkerFilter('OSB')" class="proker-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100" data-dept="OSB">OSB</button>
+      </div>
+
+      <div id="prokerGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 2. KALENDERISASI KEGIATAN -->
+    <section id="kalender" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-nu-700">Timeline & Jadwal</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">Kalenderisasi Kegiatan</h2>
+        </div>
+        <button onclick="openAgendaModal()" class="edit-only items-center gap-2 px-4 py-2 rounded-xl bg-nu-700 hover:bg-nu-800 text-white text-sm font-semibold shadow-sm transition">
+          + Tambah Agenda
+        </button>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <button onclick="changeMonth(-1)" class="p-2 rounded-lg hover:bg-slate-100 text-slate-600 font-bold">&larr;</button>
+            <h3 id="calendarMonthLabel" class="font-bold text-slate-900 text-base"></h3>
+            <button onclick="changeMonth(1)" class="p-2 rounded-lg hover:bg-slate-100 text-slate-600 font-bold">&rarr;</button>
+          </div>
+          <div class="grid grid-cols-7 text-center text-[11px] font-bold text-slate-400 mb-2">
+            <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
+          </div>
+          <div id="calendarDays" class="grid grid-cols-7 gap-1 text-center text-sm"></div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-nu-600 inline-block"></span> Tanggal ada kegiatan</span>
+            <button onclick="clearDateFilter()" class="text-nu-700 font-semibold hover:underline">Tampilkan Semua</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+            <h3 id="agendaListTitle" class="font-bold text-slate-900 text-base">Semua Agenda Terjadwal</h3>
+            <span id="agendaCountBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-nu-50 text-nu-800">0 Kegiatan</span>
+          </div>
+          <div id="agendaList" class="space-y-3 overflow-y-auto max-h-[380px] pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DOKUMENTASI FOTO & KEGIATAN -->
+    <section id="galeri" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-nu-700">Memori Pergerakan</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">Galeri Dokumentasi Kegiatan</h2>
+        </div>
+        <button onclick="openGaleriModal()" class="edit-only items-center gap-2 px-4 py-2 rounded-xl bg-nu-700 hover:bg-nu-800 text-white text-sm font-semibold shadow-sm transition">
+          + Unggah Dokumentasi
+        </button>
+      </div>
+
+      <div id="galeriGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 4. PENGARSIPAN SURAT -->
+    <section id="surat" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-nu-700">Kesekretariatan Digital</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">E-Arsip Surat Organisasi</h2>
+        </div>
+        <button onclick="openSuratModal()" class="edit-only items-center gap-2 px-4 py-2 rounded-xl bg-nu-700 hover:bg-nu-800 text-white text-sm font-semibold shadow-sm transition">
+          + Catat Surat Baru
+        </button>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/70">
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setSuratTab('Semua')" class="surat-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-nu-800 text-white" data-jenis="Semua">Semua Arsip</button>
+            <button onclick="setSuratTab('Surat Masuk')" class="surat-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600" data-jenis="Surat Masuk">Surat Masuk</button>
+            <button onclick="setSuratTab('Surat Keluar')" class="surat-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600" data-jenis="Surat Keluar">Surat Keluar</button>
+            <button onclick="setSuratTab('Surat Keputusan (SK)')" class="surat-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600" data-jenis="Surat Keputusan (SK)">SK & Mandat</button>
+          </div>
+          <input type="text" id="suratSearch" oninput="renderSurat()" placeholder="Cari nomor surat atau perihal..." class="text-xs px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-nu-600 w-full sm:w-64" />
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-4 font-bold">Jenis & Tanggal</th>
+                <th class="py-3 px-4 font-bold">Nomor Surat</th>
+                <th class="py-3 px-4 font-bold">Perihal</th>
+                <th class="py-3 px-4 font-bold">Tujuan / Pengirim</th>
+                <th class="py-3 px-4 font-bold text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="suratTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-nu-950 text-emerald-200/80 border-t border-nu-800 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <strong class="text-white">PR IPNU IPPNU Ranting Lirboyo</strong> &bull; Masa Khidmat 2026–2028
+      </div>
+      <div class="text-emerald-400 font-medium">Belajar, Berjuang, Bertakwa &bull; #ArsipLBY</div>
+    </div>
+  </footer>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- Modal Pengurus -->
+  <div id="pengurusModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <h3 id="pengurusModalTitle" class="text-lg font-bold text-slate-900">Tambah Pengurus</h3>
+      <input type="hidden" id="pengurusId" />
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap</label>
+          <input id="pengurusNama" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" placeholder="Contoh: Ahmad Fauzi" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Badan</label>
+            <select id="pengurusOrg" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+              <option>IPNU</option>
+              <option>IPPNU</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Departemen / Bagian</label>
+            <select id="pengurusDept" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+              <option>BPH (Pengurus Harian)</option>
+              <option>Organisasi</option>
+              <option>Kaderisasi</option>
+              <option>Media</option>
+              <option>Dakwah</option>
+              <option>OSB</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Jabatan</label>
+          <input id="pengurusJabatan" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" placeholder="Contoh: Ketua / Sekretaris / Koordinator Departemen" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('pengurusModal')" class="px-4 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">Batal</button>
+        <button onclick="savePengurus()" class="px-4 py-2 text-xs font-semibold rounded-xl bg-nu-700 hover:bg-nu-800 text-white">Simpan Pengurus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Proker -->
+  <div id="prokerModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <h3 id="prokerModalTitle" class="text-lg font-bold text-slate-900">Tambah Program Kerja</h3>
+      <input type="hidden" id="prokerId" />
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Program Kerja</label>
+          <input id="prokerNama" type="text" required class="w-full px-3 py-2 border border-slate-300 rounded-xl" placeholder="Contoh: MAKESTA Raya Ranting Lirboyo" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Departemen</label>
+            <select id="prokerDept" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+              <option>Organisasi</option>
+              <option>Kaderisasi</option>
+              <option>Media</option>
+              <option>Dakwah</option>
+              <option>OSB</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Status</label>
+            <select id="prokerStatus" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+              <option>Akan Datang</option>
+              <option>Sedang Berjalan</option>
+              <option>Terlaksana</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Target Waktu & Penanggung Jawab</label>
+          <input id="prokerTarget" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" placeholder="Contoh: Desember 2026 • Dept. Kaderisasi" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Deskripsi Singkat</label>
+          <textarea id="prokerDesc" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-xl" placeholder="Tujuan dan sasaran kegiatan..."></textarea>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('prokerModal')" class="px-4 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">Batal</button>
+        <button onclick="saveProker()" class="px-4 py-2 text-xs font-semibold rounded-xl bg-nu-700 hover:bg-nu-800 text-white">Simpan Proker</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Agenda -->
+  <div id="agendaModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <h3 id="agendaModalTitle" class="text-lg font-bold text-slate-900">Tambah Agenda Kegiatan</h3>
+      <input type="hidden" id="agendaId" />
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Kegiatan</label>
+          <input id="agendaJudul" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" placeholder="Contoh: Rutinan Dibaiyah & Kajian Kitab" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label>
+            <input id="agendaTanggal" type="date" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Waktu</label>
+            <input id="agendaWaktu" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" placeholder="19.30 WIB - Selesai" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Tempat / Lokasi</label>
+          <input id="agendaLokasi" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" placeholder="Gedung NU Lirboyo" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('agendaModal')" class="px-4 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">Batal</button>
+        <button onclick="saveAgenda()" class="px-4 py-2 text-xs font-semibold rounded-xl bg-nu-700 hover:bg-nu-800 text-white">Simpan Agenda</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Galeri -->
+  <div id="galeriModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <h3 id="galeriModalTitle" class="text-lg font-bold text-slate-900">Unggah Dokumentasi</h3>
+      <input type="hidden" id="galeriId" />
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Judul Dokumentasi</label>
+          <input id="galeriJudul" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" placeholder="Pelantikan Pengurus PR IPNU IPPNU Lirboyo" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label>
+            <input id="galeriTanggal" type="date" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label>
+            <select id="galeriKategori" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+              <option>Organisasi</option>
+              <option>Kaderisasi</option>
+              <option>Media</option>
+              <option>Dakwah</option>
+              <option>OSB</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Pilih Foto dari Perangkat atau Tempel URL</label>
+          <input id="galeriFile" type="file" accept="image/*" onchange="handleImageUpload(event)" class="text-xs w-full mb-2" />
+          <input id="galeriUrl" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs" placeholder="https://..." />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan Kegiatan</label>
+          <textarea id="galeriDesc" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-xl"></textarea>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('galeriModal')" class="px-4 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">Batal</button>
+        <button onclick="saveGaleri()" class="px-4 py-2 text-xs font-semibold rounded-xl bg-nu-700 hover:bg-nu-800 text-white">Simpan Foto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Surat -->
+  <div id="suratModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <h3 id="suratModalTitle" class="text-lg font-bold text-slate-900">Catat Arsip Surat</h3>
+      <input type="hidden" id="suratId" />
+      <div class="space-y-3 text-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Jenis Surat</label>
+            <select id="suratJenis" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+              <option>Surat Masuk</option>
+              <option>Surat Keluar</option>
+              <option>Surat Keputusan (SK)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Surat</label>
+            <input id="suratTanggal" type="date" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor Surat</label>
+          <input id="suratNomor" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" placeholder="001/PR/A/7354-7455/XII/2026" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Perihal</label>
+          <input id="suratPerihal" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" placeholder="Permohonan Izin Tempat & Undangan" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Pengirim / Tujuan</label>
+          <input id="suratPihak" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" placeholder="PAC IPNU IPPNU Kecamatan Mojoroto" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Ringkasan Isi / Catatan Berkas</label>
+          <textarea id="suratIsi" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-xl" placeholder="Ringkasan isi surat atau catatan arsip..."></textarea>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('suratModal')" class="px-4 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">Batal</button>
+        <button onclick="saveSurat()" class="px-4 py-2 text-xs font-semibold rounded-xl bg-nu-700 hover:bg-nu-800 text-white">Simpan Arsip</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Preview Surat -->
+  <div id="previewSuratModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
+      <div class="border-b-2 border-nu-800 pb-3 text-center">
+        <div class="text-xs font-bold text-nu-800 tracking-wider uppercase">Pimpinan Ranting Ikatan Pelajar Nahdlatul Ulama</div>
+        <div class="text-xs font-bold text-nu-800 tracking-wider uppercase">Ikatan Pelajar Putri Nahdlatul Ulama Ranting Lirboyo</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Masa Khidmat 2026–2028 &bull; #ArsipLBY</div>
+      </div>
+      <div id="previewSuratContent" class="text-sm space-y-2 text-slate-700"></div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('previewSuratModal')" class="px-4 py-2 text-xs font-semibold rounded-xl bg-nu-700 text-white">Tutup Pratinjau</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-nu-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-emerald-500/30"></div>
+
+  <script>
+    const STORAGE_KEY = 'ArsipLBY_PR_IPNU_IPPNU_2026_2028_v2';
+    // Ganti PIN pengurus di bawah ini sesuai kesepakatan internal
+    const ADMIN_PIN = '1954';
+
+    const DEFAULT_DATA = {
+      pengurus: [
+        { id: 1, nama: 'Rekan Ketua IPNU Lirboyo', org: 'IPNU', dept: 'BPH (Pengurus Harian)', jabatan: 'Ketua PR IPNU' },
+        { id: 2, nama: 'Rekanita Ketua IPPNU Lirboyo', org: 'IPPNU', dept: 'BPH (Pengurus Harian)', jabatan: 'Ketua PR IPPNU' },
+        { id: 3, nama: 'Rekan Sekretaris IPNU', org: 'IPNU', dept: 'BPH (Pengurus Harian)', jabatan: 'Sekretaris PR IPNU' },
+        { id: 4, nama: 'Rekanita Sekretaris IPPNU', org: 'IPPNU', dept: 'BPH (Pengurus Harian)', jabatan: 'Sekretaris PR IPPNU' },
+        { id: 5, nama: 'Koordinator Organisasi', org: 'IPNU', dept: 'Organisasi', jabatan: 'Ketua Dept. Organisasi' },
+        { id: 6, nama: 'Koordinator Kaderisasi', org: 'IPPNU', dept: 'Kaderisasi', jabatan: 'Ketua Dept. Kaderisasi' },
+        { id: 7, nama: 'Koordinator Media', org: 'IPNU', dept: 'Media', jabatan: 'Ketua Dept. Media' },
+        { id: 8, nama: 'Koordinator Dakwah', org: 'IPPNU', dept: 'Dakwah', jabatan: 'Ketua Dept. Dakwah' },
+        { id: 9, nama: 'Koordinator OSB', org: 'IPNU', dept: 'OSB', jabatan: 'Ketua Dept. OSB' }
+      ],
+      proker: [
+        { id: 1, nama: 'Pelantikan & Rapat Kerja Ranting (RAKER)', dept: 'Organisasi', status: 'Terlaksana', target: 'Juni 2026 • Dept. Organisasi', desc: 'Pengukuhan kepengurusan masa khidmat 2026–2028 sekaligus penyusunan program kerja.' },
+        { id: 2, nama: 'MAKESTA Ranting Lirboyo', dept: 'Kaderisasi', status: 'Sedang Berjalan', target: 'Desember 2026 • Dept. Kaderisasi', desc: 'Kaderisasi formal tingkat pertama bagi pelajar dan santri Ranting Lirboyo.' },
+        { id: 3, nama: 'Publikasi Konten & Dokumentasi Digital', dept: 'Media', status: 'Sedang Berjalan', target: 'Berkelanjutan • Dept. Media', desc: 'Pengelolaan dokumentasi kegiatan, desain publikasi, dan arsip visual ranting.' },
+        { id: 4, nama: 'Rutinan Dibaiyah & Kajian Aswaja', dept: 'Dakwah', status: 'Sedang Berjalan', target: 'Bulanan • Dept. Dakwah', desc: 'Majelis pembacaan maulid, tahlil, dan penguatan nilai keislaman Aswaja An-Nahdliyah.' },
+        { id: 5, nama: 'Lirboyo Pelajar Cup & Pentas Seni', dept: 'OSB', status: 'Akan Datang', target: '2027 • Dept. OSB', desc: 'Pengembangan minat, olahraga, seni, dan budaya pelajar NU Lirboyo.' }
+      ],
+      agenda: [
+        { id: 1, judul: 'Rapat Koordinasi Persiapan Akhir Tahun', tanggal: '2026-12-12', waktu: '19.30 WIB', lokasi: 'Serambi Masjid Lirboyo' },
+        { id: 2, judul: 'Rutinan Dibaiyah & Khotmil Quran Pelajar', tanggal: '2026-12-18', waktu: '20.00 WIB', lokasi: 'Gedung NU Lirboyo' },
+        { id: 3, judul: 'Pelaksanaan MAKESTA Ranting Lirboyo', tanggal: '2026-12-26', waktu: '08.00 WIB', lokasi: 'Aula Madrasah Diniyah Lirboyo' }
+      ],
+      galeri: [
+        { id: 1, judul: 'Pelantikan Pengurus 2026–2028', tanggal: '2026-06-14', kategori: 'Organisasi', url: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80', desc: 'Prosesi pelantikan pengurus PR IPNU IPPNU Ranting Lirboyo masa khidmat 2026–2028.' },
+        { id: 2, judul: 'Kajian Kitab & Rutinan Malam Jumat', tanggal: '2026-09-10', kategori: 'Dakwah', url: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80', desc: 'Kegiatan rutinan keagamaan bersama rekan dan rekanita.' },
+        { id: 3, judul: 'Kegiatan Sosial & Olahraga Pelajar', tanggal: '2026-10-22', kategori: 'OSB', url: 'https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=800&q=80', desc: 'Kebersamaan pelajar NU Lirboyo dalam kegiatan sosial dan olahraga.' }
+      ],
+      surat: [
+        { id: 1, jenis: 'Surat Keputusan (SK)', tanggal: '2026-06-01', nomor: '014/PC/SK/7354-7455/VI/2026', perihal: 'Pengesahan Susunan Pengurus PR IPNU IPPNU Lirboyo 2026–2028', pihak: 'PC IPNU IPPNU Kota Kediri', isi: 'Surat Keputusan pengesahan struktur kepengurusan masa khidmat 2026–2028.' },
+        { id: 2, jenis: 'Surat Keluar', tanggal: '2026-11-28', nomor: '019/PR/A/7354-7455/XI/2026', perihal: 'Permohonan Peminjaman Tempat Kegiatan MAKESTA', pihak: 'Pengurus Madin Lirboyo', isi: 'Permohonan penggunaan ruang aula untuk kegiatan kaderisasi MAKESTA.' },
+        { id: 3, jenis: 'Surat Masuk', tanggal: '2026-12-02', nomor: '042/PAC/B/7354-7455/XII/2026', perihal: 'Undangan Rapat Koordinasi Ranting', pihak: 'PAC IPNU IPPNU Kecamatan', isi: 'Undangan koordinasi program kerja akhir tahun.' }
+      ]
+    };
+
+    let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(DEFAULT_DATA);
+    let editMode = false; // Default Mode Lihat untuk pengunjung
+    let currentOrgFilter = 'Semua';
+    let currentDeptFilter = 'Semua';
+    let currentSuratTab = 'Semua';
+    let selectedDateFilter = null;
+    let calYear = 2026;
+    let calMonth = 11;
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      updateStats();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    function updateStats() {
+      document.getElementById('statPengurus').textContent = appData.pengurus.length;
+      document.getElementById('statProker').textContent = appData.proker.length;
+      document.getElementById('statAgenda').textContent = appData.agenda.length;
+      document.getElementById('statSurat').textContent = appData.surat.length;
+    }
+
+    function applyModeUI() {
+      document.body.classList.toggle('edit-mode', editMode);
+      const btn = document.getElementById('toggleModeBtn');
+      const txt = document.getElementById('modeText');
+      const dot = document.getElementById('modeDot');
+      if (editMode) {
+        btn.className = 'text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1.5 shadow-sm';
+        txt.textContent = 'Keluar Mode Kelola';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-300 animate-pulse';
+      } else {
+        btn.className = 'text-xs font-semibold px-3 py-1.5 rounded-lg bg-nu-800 hover:bg-nu-700 text-emerald-100 border border-emerald-500/25 transition flex items-center gap-1.5';
+        txt.textContent = 'Mode Lihat';
+        dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+      }
+    }
+
+    function handleModeButton() {
+      if (editMode) {
+        editMode = false;
+        applyModeUI();
+        showToast('Kembali ke Mode Lihat.');
+        return;
+      }
+      const pin = prompt('Masukkan PIN pengurus untuk membuka Mode Kelola:');
+      if (pin === null) return;
+      if (pin === ADMIN_PIN) {
+        editMode = true;
+        applyModeUI();
+        showToast('Mode Kelola aktif.');
+      } else {
+        alert('PIN salah. Akses edit hanya untuk pengurus berwenang.');
+      }
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `ArsipLBY_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      showToast('File backup JSON berhasil diunduh.');
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.proker && parsed.agenda && parsed.galeri && parsed.surat) {
+            if (!Array.isArray(parsed.pengurus)) parsed.pengurus = [];
+            appData = parsed;
+            saveData();
+            renderAll();
+            showToast('Data ArsipLBY berhasil dipulihkan!');
+          } else {
+            alert('Format file JSON tidak sesuai.');
+          }
+        } catch {
+          alert('File JSON rusak atau tidak valid.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDefaultData() {
+      if (!confirm('Kembalikan seluruh data ke pengaturan awal?')) return;
+      appData = structuredClone(DEFAULT_DATA);
+      saveData();
+      renderAll();
+      showToast('Data dikembalikan ke pengaturan awal.');
+    }
+
+    // ================= SUSUNAN KEPENGURUSAN =================
+    function setPengurusFilter(org) {
+      currentOrgFilter = org;
+      document.querySelectorAll('.pengurus-tab').forEach(btn => {
+        const active = btn.dataset.org === org;
+        btn.className = active
+          ? 'pengurus-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-nu-800 text-white'
+          : 'pengurus-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100';
+      });
+      renderPengurus();
+    }
+
+    function renderPengurus() {
+      const grid = document.getElementById('pengurusGrid');
+      const items = currentOrgFilter === 'Semua'
+        ? appData.pengurus
+        : appData.pengurus.filter(p => p.org === currentOrgFilter);
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 bg-white rounded-2xl border border-slate-200 text-sm text-slate-500">Belum ada data pengurus pada filter ini.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(p => {
+        const badgeCls = p.org === 'IPNU'
+          ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+          : 'bg-amber-100 text-amber-800 border-amber-200';
+
+        return `
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded border ${badgeCls}">${p.org}</span>
+                <span class="text-[11px] font-semibold text-nu-700 bg-nu-50 px-2 py-0.5 rounded">${p.dept}</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base">${p.nama}</h3>
+              <p class="text-xs text-slate-500 mt-0.5">${p.jabatan}</p>
+            </div>
+            <div class="edit-only justify-end gap-1.5 pt-2 border-t border-slate-100">
+              <button onclick="openPengurusModal(${p.id})" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-700">Edit</button>
+              <button onclick="deletePengurus(${p.id})" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openPengurusModal(id = null) {
+      document.getElementById('pengurusModal').classList.remove('hidden');
+      if (id) {
+        const p = appData.pengurus.find(x => x.id === id);
+        document.getElementById('pengurusModalTitle').textContent = 'Edit Pengurus';
+        document.getElementById('pengurusId').value = p.id;
+        document.getElementById('pengurusNama').value = p.nama;
+        document.getElementById('pengurusOrg').value = p.org;
+        document.getElementById('pengurusDept').value = p.dept;
+        document.getElementById('pengurusJabatan').value = p.jabatan;
+      } else {
+        document.getElementById('pengurusModalTitle').textContent = 'Tambah Pengurus';
+        document.getElementById('pengurusId').value = '';
+        document.getElementById('pengurusNama').value = '';
+        document.getElementById('pengurusJabatan').value = '';
+      }
+    }
+
+    function savePengurus() {
+      const id = document.getElementById('pengurusId').value;
+      const nama = document.getElementById('pengurusNama').value.trim();
+      const jabatan = document.getElementById('pengurusJabatan').value.trim();
+      if (!nama || !jabatan) return alert('Nama dan jabatan pengurus wajib diisi.');
+
+      const payload = {
+        id: id ? Number(id) : Date.now(),
+        nama,
+        org: document.getElementById('pengurusOrg').value,
+        dept: document.getElementById('pengurusDept').value,
+        jabatan
+      };
+
+      if (id) {
+        const idx = appData.pengurus.findIndex(x => x.id === Number(id));
+        appData.pengurus[idx] = payload;
+        showToast('Data pengurus diperbarui.');
+      } else {
+        appData.pengurus.push(payload);
+        showToast('Pengurus baru ditambahkan.');
+      }
+      saveData();
+      renderPengurus();
+      closeModal('pengurusModal');
+    }
+
+    function deletePengurus(id) {
+      if (!confirm('Hapus pengurus ini dari susunan kepengurusan?')) return;
+      appData.pengurus = appData.pengurus.filter(x => x.id !== id);
+      saveData();
+      renderPengurus();
+      showToast('Pengurus dihapus.');
+    }
+
+    // ================= PROKER =================
+    function setProkerFilter(dept) {
+      currentDeptFilter = dept;
+      document.querySelectorAll('.proker-tab').forEach(btn => {
+        const active = btn.dataset.dept === dept;
+        btn.className = active
+          ? 'proker-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-nu-800 text-white'
+          : 'proker-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100';
+      });
+      renderProker();
+    }
+
+    function renderProker() {
+      const grid = document.getElementById('prokerGrid');
+      const items = currentDeptFilter === 'Semua'
+        ? appData.proker
+        : appData.proker.filter(p => p.dept === currentDeptFilter);
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 bg-white rounded-2xl border border-slate-200 text-sm text-slate-500">Belum ada program kerja pada departemen ini.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(p => {
+        const badgeClass = p.status === 'Terlaksana'
+          ? 'bg-emerald-100 text-emerald-800'
+          : p.status === 'Sedang Berjalan'
+            ? 'bg-amber-100 text-amber-800'
+            : 'bg-slate-100 text-slate-700';
+
+        return `
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between hover:border-nu-500 transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-nu-50 text-nu-800 border border-nu-100">${p.dept}</span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${badgeClass}">${p.status}</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base leading-snug">${p.nama}</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">${p.desc}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-medium text-slate-500">${p.target}</span>
+              <div class="edit-only gap-1.5">
+                <button onclick="openProkerModal(${p.id})" class="px-2 py-1 text-[11px] font-semibold rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-700">Edit</button>
+                <button onclick="deleteProker(${p.id})" class="px-2 py-1 text-[11px] font-semibold rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700">Hapus</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openProkerModal(id = null) {
+      document.getElementById('prokerModal').classList.remove('hidden');
+      if (id) {
+        const p = appData.proker.find(x => x.id === id);
+        document.getElementById('prokerModalTitle').textContent = 'Edit Program Kerja';
+        document.getElementById('prokerId').value = p.id;
+        document.getElementById('prokerNama').value = p.nama;
+        document.getElementById('prokerDept').value = p.dept;
+        document.getElementById('prokerStatus').value = p.status;
+        document.getElementById('prokerTarget').value = p.target;
+        document.getElementById('prokerDesc').value = p.desc;
+      } else {
+        document.getElementById('prokerModalTitle').textContent = 'Tambah Program Kerja';
+        document.getElementById('prokerId').value = '';
+        document.getElementById('prokerNama').value = '';
+        document.getElementById('prokerTarget').value = '';
+        document.getElementById('prokerDesc').value = '';
+      }
+    }
+
+    function saveProker() {
+      const id = document.getElementById('prokerId').value;
+      const nama = document.getElementById('prokerNama').value.trim();
+      if (!nama) return alert('Nama program kerja wajib diisi.');
+
+      const payload = {
+        id: id ? Number(id) : Date.now(),
+        nama,
+        dept: document.getElementById('prokerDept').value,
+        status: document.getElementById('prokerStatus').value,
+        target: document.getElementById('prokerTarget').value.trim() || '2026–2028',
+        desc: document.getElementById('prokerDesc').value.trim()
+      };
+
+      if (id) {
+        const idx = appData.proker.findIndex(x => x.id === Number(id));
+        appData.proker[idx] = payload;
+        showToast('Program kerja diperbarui.');
+      } else {
+        appData.proker.unshift(payload);
+        showToast('Program kerja baru ditambahkan.');
+      }
+      saveData();
+      renderProker();
+      closeModal('prokerModal');
+    }
+
+    function deleteProker(id) {
+      if (!confirm('Hapus program kerja ini?')) return;
+      appData.proker = appData.proker.filter(x => x.id !== id);
+      saveData();
+      renderProker();
+      showToast('Program kerja dihapus.');
+    }
+
+    // ================= KALENDER & AGENDA =================
+    const MONTH_NAMES = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+    function changeMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      document.getElementById('calendarMonthLabel').textContent = `${MONTH_NAMES[calMonth]} ${calYear}`;
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const eventDates = new Set(appData.agenda.map(a => a.tanggal));
+
+      let html = '';
+      for (let i = 0; i < firstDay; i++) html += `<div></div>`;
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const hasEvent = eventDates.has(dateStr);
+        const isSelected = selectedDateFilter === dateStr;
+
+        let cls = 'h-9 rounded-xl flex flex-col items-center justify-center text-xs font-semibold transition cursor-pointer ';
+        if (isSelected) cls += 'bg-amber-400 text-nu-950 font-extrabold shadow-xs';
+        else if (hasEvent) cls += 'bg-nu-700 text-white hover:bg-nu-800';
+        else cls += 'hover:bg-slate-100 text-slate-700';
+
+        html += `<button onclick="selectCalendarDate('${dateStr}')" class="${cls}">${d}</button>`;
+      }
+      document.getElementById('calendarDays').innerHTML = html;
+    }
+
+    function selectCalendarDate(dateStr) {
+      selectedDateFilter = selectedDateFilter === dateStr ? null : dateStr;
+      renderCalendar();
+      renderAgenda();
+    }
+
+    function clearDateFilter() {
+      selectedDateFilter = null;
+      renderCalendar();
+      renderAgenda();
+    }
+
+    function renderAgenda() {
+      const list = document.getElementById('agendaList');
+      const sorted = [...appData.agenda].sort((a, b) => a.tanggal.localeCompare(b.tanggal));
+      const filtered = selectedDateFilter ? sorted.filter(a => a.tanggal === selectedDateFilter) : sorted;
+
+      document.getElementById('agendaListTitle').textContent = selectedDateFilter
+        ? `Agenda Tanggal ${selectedDateFilter}`
+        : 'Semua Agenda Terjadwal';
+      document.getElementById('agendaCountBadge').textContent = `${filtered.length} Kegiatan`;
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="text-center py-8 text-xs text-slate-500">Tidak ada agenda kegiatan pada tanggal terpilih.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(a => `
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="px-2.5 py-1.5 rounded-lg bg-nu-800 text-white text-center shrink-0">
+              <div class="text-[10px] uppercase text-emerald-300">${a.tanggal.slice(5, 7)}/${a.tanggal.slice(2, 4)}</div>
+              <div class="text-sm font-extrabold leading-tight">${a.tanggal.slice(8, 10)}</div>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-sm">${a.judul}</h4>
+              <div class="text-xs text-slate-500 mt-0.5">${a.waktu} &bull; ${a.lokasi}</div>
+            </div>
+          </div>
+          <div class="edit-only gap-1.5 shrink-0">
+            <button onclick="openAgendaModal(${a.id})" class="px-2 py-1 text-[11px] font-semibold rounded-lg bg-white border border-slate-200 hover:bg-amber-50">Edit</button>
+            <button onclick="deleteAgenda(${a.id})" class="px-2 py-1 text-[11px] font-semibold rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openAgendaModal(id = null) {
+      document.getElementById('agendaModal').classList.remove('hidden');
+      if (id) {
+        const a = appData.agenda.find(x => x.id === id);
+        document.getElementById('agendaModalTitle').textContent = 'Edit Agenda Kegiatan';
+        document.getElementById('agendaId').value = a.id;
+        document.getElementById('agendaJudul').value = a.judul;
+        document.getElementById('agendaTanggal').value = a.tanggal;
+        document.getElementById('agendaWaktu').value = a.waktu;
+        document.getElementById('agendaLokasi').value = a.lokasi;
+      } else {
+        document.getElementById('agendaModalTitle').textContent = 'Tambah Agenda Kegiatan';
+        document.getElementById('agendaId').value = '';
+        document.getElementById('agendaJudul').value = '';
+        document.getElementById('agendaTanggal').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('agendaWaktu').value = '19.30 WIB';
+        document.getElementById('agendaLokasi').value = '';
+      }
+    }
+
+    function saveAgenda() {
+      const id = document.getElementById('agendaId').value;
+      const judul = document.getElementById('agendaJudul').value.trim();
+      const tanggal = document.getElementById('agendaTanggal').value;
+      if (!judul || !tanggal) return alert('Nama kegiatan dan tanggal wajib diisi.');
+
+      const payload = {
+        id: id ? Number(id) : Date.now(),
+        judul,
+        tanggal,
+        waktu: document.getElementById('agendaWaktu').value.trim() || '19.30 WIB',
+        lokasi: document.getElementById('agendaLokasi').value.trim() || 'Ranting Lirboyo'
+      };
+
+      if (id) {
+        const idx = appData.agenda.findIndex(x => x.id === Number(id));
+        appData.agenda[idx] = payload;
+        showToast('Agenda diperbarui.');
+      } else {
+        appData.agenda.push(payload);
+        showToast('Agenda baru ditambahkan.');
+      }
+      saveData();
+      renderCalendar();
+      renderAgenda();
+      closeModal('agendaModal');
+    }
+
+    function deleteAgenda(id) {
+      if (!confirm('Hapus agenda ini?')) return;
+      appData.agenda = appData.agenda.filter(x => x.id !== id);
+      saveData();
+      renderCalendar();
+      renderAgenda();
+      showToast('Agenda dihapus.');
+    }
+
+    // ================= GALERI DOKUMENTASI =================
+    function renderGaleri() {
+      const grid = document.getElementById('galeriGrid');
+      if (!appData.galeri.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 bg-white rounded-2xl border border-slate-200 text-sm text-slate-500">Belum ada foto dokumentasi kegiatan.</div>`;
+        return;
+      }
+
+      grid.innerHTML = appData.galeri.map(g => `
+        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between group">
+          <div>
+            <div class="relative h-48 bg-slate-200 overflow-hidden">
+              <img src="${g.url}" alt="${g.judul}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80'" />
+              <span class="absolute top-3 left-3 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-nu-950/85 text-amber-300">${g.kategori}</span>
+            </div>
+            <div class="p-4">
+              <div class="text-[11px] text-slate-400 font-medium">${g.tanggal}</div>
+              <h3 class="font-bold text-slate-900 text-base mt-0.5">${g.judul}</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${g.desc}</p>
+            </div>
+          </div>
+          <div class="edit-only px-4 pb-4 justify-end gap-1.5">
+            <button onclick="openGaleriModal(${g.id})" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-700">Edit</button>
+            <button onclick="deleteGaleri(${g.id})" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById('galeriUrl').value = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openGaleriModal(id = null) {
+      document.getElementById('galeriModal').classList.remove('hidden');
+      document.getElementById('galeriFile').value = '';
+      if (id) {
+        const g = appData.galeri.find(x => x.id === id);
+        document.getElementById('galeriModalTitle').textContent = 'Edit Dokumentasi';
+        document.getElementById('galeriId').value = g.id;
+        document.getElementById('galeriJudul').value = g.judul;
+        document.getElementById('galeriTanggal').value = g.tanggal;
+        document.getElementById('galeriKategori').value = g.kategori;
+        document.getElementById('galeriUrl').value = g.url;
+        document.getElementById('galeriDesc').value = g.desc;
+      } else {
+        document.getElementById('galeriModalTitle').textContent = 'Unggah Dokumentasi';
+        document.getElementById('galeriId').value = '';
+        document.getElementById('galeriJudul').value = '';
+        document.getElementById('galeriTanggal').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('galeriUrl').value = '';
+        document.getElementById('galeriDesc').value = '';
+      }
+    }
+
+    function saveGaleri() {
+      const id = document.getElementById('galeriId').value;
+      const judul = document.getElementById('galeriJudul').value.trim();
+      if (!judul) return alert('Judul dokumentasi wajib diisi.');
+
+      const payload = {
+        id: id ? Number(id) : Date.now(),
+        judul,
+        tanggal: document.getElementById('galeriTanggal').value || new Date().toISOString().slice(0, 10),
+        kategori: document.getElementById('galeriKategori').value,
+        url: document.getElementById('galeriUrl').value.trim() || 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80',
+        desc: document.getElementById('galeriDesc').value.trim()
+      };
+
+      if (id) {
+        const idx = appData.galeri.findIndex(x => x.id === Number(id));
+        appData.galeri[idx] = payload;
+        showToast('Dokumentasi diperbarui.');
+      } else {
+        appData.galeri.unshift(payload);
+        showToast('Dokumentasi baru ditambahkan.');
+      }
+      saveData();
+      renderGaleri();
+      closeModal('galeriModal');
+    }
+
+    function deleteGaleri(id) {
+      if (!confirm('Hapus foto dokumentasi ini?')) return;
+      appData.galeri = appData.galeri.filter(x => x.id !== id);
+      saveData();
+      renderGaleri();
+      showToast('Dokumentasi dihapus.');
+    }
+
+    // ================= PENGARSIPAN SURAT =================
+    function setSuratTab(jenis) {
+      currentSuratTab = jenis;
+      document.querySelectorAll('.surat-tab').forEach(btn => {
+        const active = btn.dataset.jenis === jenis;
+        btn.className = active
+          ? 'surat-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-nu-800 text-white'
+          : 'surat-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600';
+      });
+      renderSurat();
+    }
+
+    function renderSurat() {
+      const tbody = document.getElementById('suratTableBody');
+      const keyword = document.getElementById('suratSearch').value.toLowerCase();
+
+      const filtered = appData.surat.filter(s => {
+        const matchTab = currentSuratTab === 'Semua' || s.jenis === currentSuratTab;
+        const matchSearch = s.nomor.toLowerCase().includes(keyword) || s.perihal.toLowerCase().includes(keyword) || s.pihak.toLowerCase().includes(keyword);
+        return matchTab && matchSearch;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-xs text-slate-500">Arsip surat tidak ditemukan.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(s => {
+        const badge = s.jenis === 'Surat Masuk'
+          ? 'bg-sky-50 text-sky-700 border-sky-200'
+          : s.jenis === 'Surat Keluar'
+            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            : 'bg-amber-50 text-amber-800 border-amber-200';
+
+        return `
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3.5 px-4 align-top">
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded border ${badge}">${s.jenis}</span>
+              <div class="text-[11px] text-slate-400 mt-1">${s.tanggal}</div>
+            </td>
+            <td class="py-3.5 px-4 align-top font-mono text-xs font-semibold text-slate-800">${s.nomor}</td>
+            <td class="py-3.5 px-4 align-top font-semibold text-slate-900 text-xs sm:text-sm">${s.perihal}</td>
+            <td class="py-3.5 px-4 align-top text-xs text-slate-600">${s.pihak}</td>
+            <td class="py-3.5 px-4 align-top text-right whitespace-nowrap space-x-1">
+              <button onclick="previewSurat(${s.id})" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-nu-50 hover:bg-nu-100 text-nu-800">Lihat</button>
+              <button onclick="openSuratModal(${s.id})" class="edit-only px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-700">Edit</button>
+              <button onclick="deleteSurat(${s.id})" class="edit-only px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function previewSurat(id) {
+      const s = appData.surat.find(x => x.id === id);
+      document.getElementById('previewSuratContent').innerHTML = `
+        <div class="grid grid-cols-3 gap-1 text-xs py-1 border-b border-slate-100"><span class="font-semibold text-slate-500">Jenis Arsip:</span><span class="col-span-2 font-bold">${s.jenis}</span></div>
+        <div class="grid grid-cols-3 gap-1 text-xs py-1 border-b border-slate-100"><span class="font-semibold text-slate-500">Nomor Surat:</span><span class="col-span-2 font-mono font-semibold">${s.nomor}</span></div>
+        <div class="grid grid-cols-3 gap-1 text-xs py-1 border-b border-slate-100"><span class="font-semibold text-slate-500">Tanggal:</span><span class="col-span-2">${s.tanggal}</span></div>
+        <div class="grid grid-cols-3 gap-1 text-xs py-1 border-b border-slate-100"><span class="font-semibold text-slate-500">Perihal:</span><span class="col-span-2 font-semibold">${s.perihal}</span></div>
+        <div class="grid grid-cols-3 gap-1 text-xs py-1 border-b border-slate-100"><span class="font-semibold text-slate-500">Instansi/Pihak:</span><span class="col-span-2">${s.pihak}</span></div>
+        <div class="pt-2 text-xs"><span class="font-semibold text-slate-500 block mb-1">Ringkasan / Catatan Berkas:</span><div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 leading-relaxed">${s.isi || '-'}</div></div>
+      `;
+      document.getElementById('previewSuratModal').classList.remove('hidden');
+    }
+
+    function openSuratModal(id = null) {
+      document.getElementById('suratModal').classList.remove('hidden');
+      if (id) {
+        const s = appData.surat.find(x => x.id === id);
+        document.getElementById('suratModalTitle').textContent = 'Edit Arsip Surat';
+        document.getElementById('suratId').value = s.id;
+        document.getElementById('suratJenis').value = s.jenis;
+        document.getElementById('suratTanggal').value = s.tanggal;
+        document.getElementById('suratNomor').value = s.nomor;
+        document.getElementById('suratPerihal').value = s.perihal;
+        document.getElementById('suratPihak').value = s.pihak;
+        document.getElementById('suratIsi').value = s.isi;
+      } else {
+        document.getElementById('suratModalTitle').textContent = 'Catat Arsip Surat';
+        document.getElementById('suratId').value = '';
+        document.getElementById('suratTanggal').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('suratNomor').value = '';
+        document.getElementById('suratPerihal').value = '';
+        document.getElementById('suratPihak').value = '';
+        document.getElementById('suratIsi').value = '';
+      }
+    }
+
+    function saveSurat() {
+      const id = document.getElementById('suratId').value;
+      const nomor = document.getElementById('suratNomor').value.trim();
+      const perihal = document.getElementById('suratPerihal').value.trim();
+      if (!nomor || !perihal) return alert('Nomor surat dan perihal wajib diisi.');
+
+      const payload = {
+        id: id ? Number(id) : Date.now(),
+        jenis: document.getElementById('suratJenis').value,
+        tanggal: document.getElementById('suratTanggal').value,
+        nomor,
+        perihal,
+        pihak: document.getElementById('suratPihak').value.trim() || '-',
+        isi: document.getElementById('suratIsi').value.trim()
+      };
+
+      if (id) {
+        const idx = appData.surat.findIndex(x => x.id === Number(id));
+        appData.surat[idx] = payload;
+        showToast('Arsip surat diperbarui.');
+      } else {
+        appData.surat.unshift(payload);
+        showToast('Arsip surat baru disimpan.');
+      }
+      saveData();
+      renderSurat();
+      closeModal('suratModal');
+    }
+
+    function deleteSurat(id) {
+      if (!confirm('Hapus arsip surat ini?')) return;
+      appData.surat = appData.surat.filter(x => x.id !== id);
+      saveData();
+      renderSurat();
+      showToast('Arsip surat dihapus.');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function renderAll() {
+      updateStats();
+      renderPengurus();
+      renderProker();
+      renderCalendar();
+      renderAgenda();
+      renderGaleri();
+      renderSurat();
+    }
+
+    // Init
+    applyModeUI();
+    renderAll();
+  </script>
+</body>
+</html>
